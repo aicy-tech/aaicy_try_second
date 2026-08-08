@@ -1,7 +1,7 @@
 export const metadata = {
-  title: "Our Services | Web & AI Development",
-  description: "Explore AICY's premium services: Production-ready Website Development, stunning Web Designing, advanced AI Automations, and custom AI Agents.",
-  keywords: ["Website Development", "Web Designing", "AI Automations", "AI Agents", "Custom Software", "Enterprise Web Apps"],
+  title: "Services",
+  description:
+    "Explore AAICY's premium services: Production-ready Website Development, stunning Web Designing, advanced AI Automations, and custom autonomous AI Agents.",
 };
 
 export default function ServicesLayout({ children }) {

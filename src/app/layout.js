@@ -12,13 +12,14 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
   title: {
-    template: "%s | AICY – AI & Web Solutions",
+    template: "%s | AAICY – AI & Web Solutions",
     default:
-      "AICY – AI & Web Solutions | Top Custom Website Development & AI Agents",
+      "AAICY – AI & Web Solutions | Custom Web Development, AI Agents & Automations",
   },
   description:
-    "AICY is an industry-leading agency specializing in high-performance web development, modern web design, and cutting-edge AI automations and agents. We build scalable, production-ready solutions for visionary businesses.",
+    "AAICY is an industry-leading agency specializing in high-performance web development, modern UI/UX design, and cutting-edge AI automations and autonomous agents. We build scalable, production-ready solutions for visionary businesses worldwide.",
   keywords: [
+    "AAICY",
     "Web Development",
     "AI Agents",
     "Artificial Intelligence",
@@ -31,7 +32,11 @@ export const metadata = {
   ],
   authors: [{ name: "Ahmed Yar" }],
   creator: "Ahmed Yar",
-  publisher: "AICY Company",
+  publisher: "AAICY Company",
+  icons: {
+    icon: "/logo.svg",
+    apple: "/logo.svg",
+  },
   formatDetection: {
     email: false,
     address: false,
@@ -42,17 +47,17 @@ export const metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "AICY – AI & Web Solutions",
+    title: "AAICY – AI & Web Solutions",
     description:
-      "Build the future with AICY. Expert web development, stunning design, and intelligent AI automation tailored for scaleable businesses.",
+      "Build the future with AAICY. Expert web development, stunning design, and intelligent AI automation tailored for scalable businesses.",
     url: "/",
-    siteName: "AICY",
+    siteName: "AAICY",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "AICY – AI & Web Solutions",
+    title: "AAICY – AI & Web Solutions",
     description:
       "Industry-leading agency for custom web development and AI agents.",
     creator: "@AiandCodewithYar",
@@ -76,9 +81,9 @@ export default function RootLayout({ children }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "AICY",
+    name: "AAICY",
     url: "https://aicy.company",
-    logo: "https://aicy.company/logo.jpg",
+    logo: "https://aicy.company/logo.svg",
     description:
       "Comprehensive product site showcasing web development, web design, and AI services.",
     sameAs: [
@@ -108,11 +113,9 @@ export default function RootLayout({ children }) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
       </head>
       <body
-        className={`${inter.className} bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 antialiased min-h-screen flex flex-col`}
+        className={`${inter.className} bg-white dark:bg-black text-slate-900 dark:text-white transition-colors duration-300 antialiased min-h-screen flex flex-col`}
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>

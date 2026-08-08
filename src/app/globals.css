@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-brand-orange: #fb923c;
   --color-brand-coral: #f97316;
@@ -7,9 +10,23 @@
   --color-brand-purple: #8b5cf6;
 }
 
-@layer base {
-  body {
-    background-color: #000;
-    color: #fff;
-  }
+:root {
+  color-scheme: light;
+}
+
+.dark,
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body,
+html.dark body {
+  background-color: #050505 !important;
+  color: #f8fafc !important;
 }

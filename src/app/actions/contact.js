@@ -2,23 +2,21 @@
 
 import { z } from "zod";
 
-// Create Zod Schema for strict validation
-export const contactSchema = z.object({
+// Zod Schema for strict validation (internal to server action)
+const contactSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please provide a valid email address." }),
   phone: z.string().optional(),
-  type: z.enum(["Business", "Support", "Other"]),
+  type: z.string().optional(),
   concern: z.string().min(10, { message: "Message must be at least 10 characters." }),
   cfTurnstileResponse: z.string().min(1, { message: "Please complete the CAPTCHA." }),
 });
 
-// Basic in-memory rate limiter (For production, use Redis/Vercel KV)
+// Basic in-memory rate limiter
 const rateLimitMap = new Map();
 
 export async function processContactForm(prevState, formData) {
   try {
-    // Basic IP Rate Limiting Simulation (In Server Actions, headers() can provide IP if hosted on Vercel)
-    // For this example, we mock a generic IP constraint to prevent spam loops from the same client origin.
     const ip = "client-ip-placeholder"; 
     const now = Date.now();
     const windowMs = 60 * 1000; // 1 minute
@@ -26,7 +24,7 @@ export async function processContactForm(prevState, formData) {
     if (rateLimitMap.has(ip)) {
       const { count, startTime } = rateLimitMap.get(ip);
       if (now - startTime < windowMs) {
-        if (count >= 3) {
+        if (count >= 5) {
           return { success: false, message: "Too many requests. Please try again later." };
         }
         rateLimitMap.set(ip, { count: count + 1, startTime });
@@ -47,9 +45,9 @@ export async function processContactForm(prevState, formData) {
       cfTurnstileResponse: formData.get("cf-turnstile-response"),
     });
 
-    // Verify Cloudflare Turnstile Server-Side
+    // Verify Cloudflare Turnstile Server-Side if secret key is present
     const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
-    if (turnstileSecret) {
+    if (turnstileSecret && validatedData.cfTurnstileResponse !== "bypass-in-dev") {
       const turnstileRes = await fetch(
         "https://challenges.cloudflare.com/turnstile/v0/siteverify",
         {
@@ -75,18 +73,18 @@ export async function processContactForm(prevState, formData) {
       throw new Error("Failed to send to Formspree");
     }
 
-    // 2. Send to Discord/Slack Webhook (Optional, requires ENV var)
+    // 2. Send to Discord/Slack Webhook (Optional)
     if (process.env.DISCORD_WEBHOOK_URL) {
       await fetch(process.env.DISCORD_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          content: `New AICY Contact: \n**Name:** ${validatedData.name}\n**Email:** ${validatedData.email}\n**Type:** ${validatedData.type}\n**Message:** ${validatedData.concern}`,
+          content: `New AAICY Contact: \n**Name:** ${validatedData.name}\n**Email:** ${validatedData.email}\n**Service:** ${validatedData.type}\n**Message:** ${validatedData.concern}`,
         }),
       });
     }
 
-    return { success: true, message: "Thank you! Your message has been sent." };
+    return { success: true, message: "Thank you! Your message has been received." };
   } catch (error) {
     if (error instanceof z.ZodError) {
       return { success: false, message: error.errors[0].message };

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Globe, Palette, BrainCircuit, Bot, Mail, Phone } from "lucide-react";
-import FlowithFooter from "./FlowithFooter"; // it's footer (AAICY) water animation component
+import FlowithFooter from "./FlowithFooter";
+import Logo from "./Logo";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,8 +9,7 @@ export default function Footer() {
   const footerLinks = {
     company: [
       { name: "About Us", href: "/about-us" },
-      { name: "Our Process", href: "#" },
-      { name: "Careers", href: "#" },
+      { name: "Services", href: "/services-list" },
       { name: "Contact", href: "/contact-form" },
     ],
     services: [
@@ -19,52 +19,53 @@ export default function Footer() {
       { name: "AI Agents", href: "/services-list", icon: Bot },
     ],
     resources: [
-      { name: "Documentation", href: "#" },
-      { name: "Blog", href: "#" },
-      { name: "Community", href: "#" },
-      { name: "Showcase", href: "#" },
+      { name: "About Studio", href: "/about-us" },
+      { name: "Get in Touch", href: "/contact-form" },
+      { name: "Book Consultation", href: "/contact-form" },
     ],
     legal: [
       { name: "Privacy Policy", href: "#" },
       { name: "Terms of Service", href: "#" },
-      { name: "Cookie Policy", href: "#" },
     ],
   };
 
   return (
-    <footer className="border-t border-black/5 bg-white text-black transition-colors duration-300 dark:border-white/10 dark:bg-black dark:text-white">
+    <footer className="border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-black text-slate-900 dark:text-white transition-colors duration-300">
       <FlowithFooter />
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="mb-16 grid grid-cols-2 gap-12 md:grid-cols-4 lg:grid-cols-5">
           <div className="col-span-2 lg:col-span-2">
             <Link
               href="/"
-              className="group flex items-center gap-1 text-2xl font-bold tracking-tighter"
+              className="group flex items-center gap-2.5 text-2xl font-bold tracking-tighter"
             >
-              AAICY
-              <span className="text-brand-blue transition-colors duration-300 group-hover:text-brand-purple">
-                .
+              <Logo className="w-7 h-7" />
+              <span>
+                AAICY
+                <span className="text-brand-coral transition-colors duration-300 group-hover:text-brand-purple">
+                  .
+                </span>
               </span>
             </Link>
-            <p className="mt-6 max-w-xs text-base leading-relaxed text-gray-500 dark:text-gray-400">
+            <p className="mt-6 max-w-xs text-base leading-relaxed text-slate-600 dark:text-gray-400">
               Pioneering the intersection of Web & Artificial Intelligence. We
-              craft digital excellence for the next generation of visionaries.
+              craft digital excellence for visionary businesses worldwide.
             </p>
             <div className="mt-8 flex flex-col gap-4">
               <a
-                href="mailto:hello@aicy.company"
-                className="group flex items-center gap-3 text-gray-500 transition-colors hover:text-brand-blue dark:text-gray-400"
+                href="mailto:ahmedyarr1212@gmail.com"
+                className="group flex items-center gap-3 text-slate-600 transition-colors hover:text-brand-coral dark:text-gray-400"
               >
-                <div className="rounded-lg bg-black/5 p-2 transition-colors group-hover:bg-brand-blue/10 dark:bg-white/5">
+                <div className="rounded-lg bg-slate-200/70 p-2 transition-colors group-hover:bg-brand-coral/10 dark:bg-white/5">
                   <Mail className="h-4 w-4" />
                 </div>
                 <span className="text-sm">ahmedyarr1212@gmail.com</span>
               </a>
               <a
                 href="tel:+923715335433"
-                className="group flex items-center gap-3 text-gray-500 transition-colors hover:text-brand-blue dark:text-gray-400"
+                className="group flex items-center gap-3 text-slate-600 transition-colors hover:text-brand-coral dark:text-gray-400"
               >
-                <div className="rounded-lg bg-black/5 p-2 transition-colors group-hover:bg-brand-blue/10 dark:bg-white/5">
+                <div className="rounded-lg bg-slate-200/70 p-2 transition-colors group-hover:bg-brand-coral/10 dark:bg-white/5">
                   <Phone className="h-4 w-4" />
                 </div>
                 <span className="text-sm">+92 371 533 5433</span>
@@ -73,7 +74,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-6 text-sm font-bold uppercase tracking-widest">
+            <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">
               Company
             </h3>
             <ul className="space-y-4">
@@ -81,7 +82,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+                    className="text-sm text-slate-600 transition-colors hover:text-slate-950 dark:text-gray-400 dark:hover:text-white"
                   >
                     {link.name}
                   </Link>
@@ -91,7 +92,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-6 text-sm font-bold uppercase tracking-widest">
+            <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">
               Services
             </h3>
             <ul className="space-y-4">
@@ -99,7 +100,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="flex items-center gap-2 text-sm text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+                    className="flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-slate-950 dark:text-gray-400 dark:hover:text-white"
                   >
                     <link.icon className="h-3.5 w-3.5 opacity-50" />
                     {link.name}
@@ -110,7 +111,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-6 text-sm font-bold uppercase tracking-widest">
+            <h3 className="mb-6 text-sm font-bold uppercase tracking-widest text-slate-900 dark:text-white">
               Resources
             </h3>
             <ul className="space-y-4">
@@ -118,7 +119,7 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="text-sm text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+                    className="text-sm text-slate-600 transition-colors hover:text-slate-950 dark:text-gray-400 dark:hover:text-white"
                   >
                     {link.name}
                   </Link>
@@ -128,17 +129,17 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-8 border-t border-black/5 pt-8 md:flex-row dark:border-white/10">
+        <div className="flex flex-col items-center justify-between gap-8 border-t border-slate-200 pt-8 md:flex-row dark:border-white/10">
           <div className="flex items-center gap-6">
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-slate-500 dark:text-gray-400">
               &copy; {currentYear} AAICY. All rights reserved.
             </p>
-            <div className="hidden items-center gap-4 border-l border-black/10 pl-6 md:flex dark:border-white/10">
+            <div className="hidden items-center gap-4 border-l border-slate-200 pl-6 md:flex dark:border-white/10">
               {footerLinks.legal.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className="text-xs text-gray-500 transition-colors hover:text-black dark:text-gray-400 dark:hover:text-white"
+                  className="text-xs text-slate-500 transition-colors hover:text-slate-900 dark:text-gray-400 dark:hover:text-white"
                 >
                   {link.name}
                 </Link>
@@ -148,10 +149,10 @@ export default function Footer() {
 
           <div className="flex items-center gap-4">
             <a
-              href="https://github.com/aicy"
+              href="https://github.com/ahmedali839"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 text-gray-500 transition-colors hover:text-black dark:hover:text-white"
+              className="p-2 text-slate-500 transition-colors hover:text-slate-900 dark:hover:text-white"
               title="GitHub"
             >
               <svg
@@ -167,9 +168,9 @@ export default function Footer() {
                 />
               </svg>
             </a>
-            <div className="ml-4 flex items-center gap-2 rounded-full border border-black/10 bg-black/5 px-3 py-1 dark:border-white/10 dark:bg-white/5">
-              <Globe className="h-3 w-3 text-gray-500" />
-              <span className="text-[10px] font-medium uppercase tracking-tighter text-gray-500">
+            <div className="ml-4 flex items-center gap-2 rounded-full border border-slate-200 bg-slate-200/50 px-3 py-1 dark:border-white/10 dark:bg-white/5">
+              <Globe className="h-3 w-3 text-slate-500 dark:text-gray-400" />
+              <span className="text-[10px] font-medium uppercase tracking-tighter text-slate-600 dark:text-gray-400">
                 English (US)
               </span>
             </div>

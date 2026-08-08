@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { CheckCircle2, ArrowRight, Loader2 } from "lucide-react";
+import { CheckCircle2, ArrowRight, Loader2, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import toast from "react-hot-toast";
 import { Turnstile } from "@marsidev/react-turnstile";
@@ -12,13 +12,18 @@ function SendButton() {
   const { pending } = useFormStatus();
   return (
     <button
+      type="submit"
       disabled={pending}
-      className="w-full py-4 bg-gradient-to-r from-brand-blue to-brand-purple text-white font-semibold rounded-xl hover:opacity-90 transition-opacity shadow-lg shadow-brand-blue/20 flex items-center justify-center gap-2 disabled:opacity-50"
+      className="w-full py-4 bg-gradient-to-r from-brand-coral to-orange-600 text-white font-semibold rounded-xl hover:opacity-95 transition-opacity shadow-lg shadow-brand-coral/25 flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
     >
       {pending ? (
-        <>Sending <Loader2 className="w-5 h-5 animate-spin" /></>
+        <>
+          Sending <Loader2 className="w-5 h-5 animate-spin" />
+        </>
       ) : (
-        <>Send Message <ArrowRight className="w-5 h-5" /></>
+        <>
+          Send Message <ArrowRight className="w-5 h-5" />
+        </>
       )}
     </button>
   );
@@ -26,7 +31,7 @@ function SendButton() {
 
 export default function ContactForm() {
   const [isSent, setIsSent] = useState(false);
-  
+
   const headerRef = useRef(null);
   const formRef = useRef(null);
 
@@ -45,106 +50,147 @@ export default function ContactForm() {
   useEffect(() => {
     gsap.fromTo(
       headerRef.current,
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: "power4.out" }
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.9, ease: "power4.out" }
     );
     gsap.fromTo(
       formRef.current,
-      { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: "power4.out", delay: 0.2 }
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.9, ease: "power4.out", delay: 0.15 }
     );
   }, []);
 
   return (
-    <div className="relative pt-32 pb-24 min-h-screen flex items-center justify-center">
+    <div className="relative pt-32 pb-24 min-h-screen flex items-center justify-center bg-white dark:bg-black text-slate-900 dark:text-white transition-colors duration-300">
       {/* Background Gradient Disk */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-gradient-to-tr from-brand-blue/20 to-brand-purple/20 blur-[150px] rounded-full pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[650px] bg-gradient-to-tr from-brand-coral/15 via-brand-purple/15 to-brand-blue/15 blur-[140px] rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={headerRef} className="text-center mb-16">
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6">
-            Get in <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue to-brand-purple">Touch</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-gray-300 text-xs font-semibold uppercase tracking-wider mb-4">
+            <Sparkles className="w-3.5 h-3.5 text-brand-coral" />
+            Let's Talk
+          </div>
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-6 text-slate-950 dark:text-white">
+            Get in{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-coral via-orange-500 to-brand-purple">
+              Touch
+            </span>
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400">
-            Let's discuss how we can help you build the future.
+          <p className="text-lg sm:text-xl text-slate-600 dark:text-gray-400 max-w-xl mx-auto">
+            Let's discuss how our web development and AI agent solutions can
+            automate and scale your business.
           </p>
         </div>
 
-        <div ref={formRef} className="bg-white dark:bg-white/5 border border-black/10 dark:border-white/10 rounded-3xl p-8 md:p-12 backdrop-blur-md shadow-2xl relative overflow-hidden">
+        <div
+          ref={formRef}
+          className="bg-slate-50/90 dark:bg-zinc-950/70 border border-slate-200/80 dark:border-white/10 rounded-3xl p-8 md:p-12 backdrop-blur-md shadow-xl dark:shadow-2xl relative overflow-hidden"
+        >
           {isSent ? (
-            <div className="text-center py-20 animate-in fade-in zoom-in duration-500">
-              <CheckCircle2 className="w-20 h-20 text-green-500 mx-auto mb-6" />
-              <h2 className="text-4xl font-bold mb-4">Thank You!</h2>
-              <p className="text-xl text-gray-600 dark:text-gray-400 mb-10">
-                Your message has been received. We'll be in touch shortly.
+            <div className="text-center py-16 animate-in fade-in zoom-in duration-500">
+              <CheckCircle2 className="w-16 h-16 text-emerald-500 mx-auto mb-5" />
+              <h2 className="text-3xl font-bold mb-3 text-slate-900 dark:text-white">
+                Message Received!
+              </h2>
+              <p className="text-lg text-slate-600 dark:text-gray-400 mb-8 max-w-md mx-auto">
+                Thank you for reaching out to AAICY. Our team will review your
+                details and get back to you within 24 hours.
               </p>
               <button
                 onClick={() => setIsSent(false)}
-                className="px-8 py-4 bg-black/5 dark:bg-white/10 text-black dark:text-white font-semibold rounded-full hover:bg-black/10 dark:hover:bg-white/20 transition flex items-center gap-2 mx-auto"
+                className="px-8 py-3.5 bg-slate-900 dark:bg-white text-white dark:text-black font-semibold rounded-full hover:opacity-90 transition flex items-center gap-2 mx-auto text-sm"
               >
-                Send Another Message <ArrowRight className="w-4 h-4" />
+                Send Another Inquiry <ArrowRight className="w-4 h-4" />
               </button>
             </div>
           ) : (
             <form action={formAction} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Full Name *</label>
+                  <label
+                    htmlFor="name"
+                    className="block text-sm font-medium text-slate-700 dark:text-gray-300"
+                  >
+                    Full Name *
+                  </label>
                   <input
                     type="text"
                     id="name"
                     name="name"
                     required
-                    className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500 transition-all"
+                    className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-slate-200 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-coral focus:border-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 transition-all text-sm"
                     placeholder="John Doe"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Email Address *</label>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-slate-700 dark:text-gray-300"
+                  >
+                    Email Address *
+                  </label>
                   <input
                     type="email"
                     id="email"
                     name="email"
                     required
-                    className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500 transition-all"
+                    className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-slate-200 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-coral focus:border-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 transition-all text-sm"
                     placeholder="john@example.com"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Phone Number</label>
+                  <label
+                    htmlFor="phone"
+                    className="block text-sm font-medium text-slate-700 dark:text-gray-300"
+                  >
+                    Phone / WhatsApp Number
+                  </label>
                   <input
                     type="tel"
                     id="phone"
                     name="phone"
-                    className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500 transition-all"
+                    className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-slate-200 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-coral focus:border-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 transition-all text-sm"
                     placeholder="+1 (555) 000-0000"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label htmlFor="type" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Inquiry Type</label>
+                  <label
+                    htmlFor="type"
+                    className="block text-sm font-medium text-slate-700 dark:text-gray-300"
+                  >
+                    Service Interested In
+                  </label>
                   <select
                     id="type"
                     name="type"
-                    className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500 transition-all appearance-none"
+                    className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-slate-200 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-coral focus:border-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 transition-all appearance-none text-sm cursor-pointer"
                   >
-                    <option value="Business">Business</option>
-                    <option value="Support">Support</option>
-                    <option value="Other">Other</option>
+                    <option value="Website Development">Website Development</option>
+                    <option value="AI Voice Calling Agents">AI Voice Calling Agents</option>
+                    <option value="CRM & Workflow Automation">CRM & Workflow Automation</option>
+                    <option value="Custom AI Chatbots">Custom AI Chatbots</option>
+                    <option value="General Consultation">General Consultation</option>
                   </select>
                 </div>
               </div>
               <div className="space-y-2">
-                <label htmlFor="concern" className="block text-sm font-medium text-gray-700 dark:text-gray-300">Message / Concern *</label>
+                <label
+                  htmlFor="concern"
+                  className="block text-sm font-medium text-slate-700 dark:text-gray-300"
+                >
+                  Project Details & Goals *
+                </label>
                 <textarea
                   id="concern"
                   name="concern"
                   required
-                  rows={6}
-                  className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-black/10 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-blue focus:border-transparent placeholder-gray-400 dark:placeholder-gray-500 transition-all resize-none"
-                  placeholder="Tell us about your project or concern..."
+                  rows={5}
+                  className="w-full px-4 py-3 bg-white dark:bg-black/50 border border-slate-200 dark:border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-coral focus:border-transparent text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-500 transition-all resize-none text-sm"
+                  placeholder="Tell us about your project, timeline, and what you're looking to achieve..."
                 />
               </div>
-              
+
               <div className="flex justify-center my-4">
                 {process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ? (
                   <Turnstile siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY} />
