@@ -12,7 +12,7 @@ export default function LandingPage() {
 
   return (
     <main
-      className="flex flex-col items-center justify-center p-[15px] relative bg-[linear-gradient(180deg,rgba(244,244,245,1)_50%,rgba(250,250,250,1)_100%)] overflow-x-hidden"
+      className="flex flex-col items-center justify-center p-[15px] relative bg-gradient-to-b from-zinc-100 to-zinc-50 dark:from-neutral-950 dark:to-neutral-950 overflow-x-hidden transition-colors duration-300"
       aria-labelledby="hero-heading"
     >
       {/* <img
@@ -35,7 +35,7 @@ export default function LandingPage() {
             <div className="flex flex-col items-start relative self-stretch w-full flex-[0_0_auto]">
               <h1
                 id="hero-heading"
-                className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-zinc-950 text-5xl tracking-[-1.92px] leading-[67.2px]"
+                className="relative w-fit mt-[-1.00px] [font-family:'Plus_Jakarta_Sans-SemiBold',Helvetica] font-semibold text-zinc-950 dark:text-white text-5xl tracking-[-1.92px] leading-[67.2px]"
               >
                 Social media management. <br />
                 Using AI.
@@ -45,7 +45,7 @@ export default function LandingPage() {
 
           <div className="inline-flex flex-col max-w-[650px] items-start relative flex-[0_0_auto]">
             <div className="flex flex-col items-start pt-0 pb-[0.69px] px-0 relative self-stretch w-full flex-[0_0_auto]">
-              <p className="relative w-fit mt-[-1.00px] [font-family:'Inter-Regular',Helvetica] font-normal text-zinc-600 text-[16.3px] tracking-[0.36px] leading-[28.8px]">
+              <p className="relative w-fit mt-[-1.00px] [font-family:'Inter-Regular',Helvetica] font-normal text-zinc-600 dark:text-zinc-300 text-[16.3px] tracking-[0.36px] leading-[28.8px]">
                 Don&apos;t hire a social media agency.
                 <br />
                 Ocoya allows bulk content creation and engagement with AI and

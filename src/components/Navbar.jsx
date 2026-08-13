@@ -12,6 +12,7 @@ import {
   RefreshCcw,
   ScanSearch,
   Sparkles,
+  Sun,
   WandSparkles,
 } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -117,7 +118,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed left-0 right-0 top-0 z-50 w-full border-b border-neutral-200/80 bg-white/90 backdrop-blur-[10px] transition-all duration-300 lg:left-1/2 lg:top-5 lg:-translate-x-1/2 lg:border lg:border-black/8 lg:bg-white/95 lg:shadow-[0_10px_30px_rgba(17,24,39,0.08)]
+      className={`fixed left-0 right-0 top-0 z-50 w-full border-b border-neutral-200/80 bg-white/90 backdrop-blur-[10px] transition-all duration-300 dark:border-white/10 dark:bg-neutral-950/95 lg:left-1/2 lg:top-5 lg:-translate-x-1/2 lg:border lg:border-black/8 lg:bg-white/95 lg:shadow-[0_10px_30px_rgba(17,24,39,0.08)] dark:lg:border-white/10 dark:lg:bg-neutral-950/95
          ${compactNavbar ? "lg:w-[50vw]  lg:rounded-full" : " lg:rounded-2xl lg:w-[80vw]"}
          `}
       style={{ fontFamily: "var(--font-inter-tight), sans-serif" }}
@@ -126,7 +127,7 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between gap-4 lg:h-18">
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-black lg:gap-1.5"
+            className="flex items-center gap-2.5 text-black lg:gap-1.5 dark:text-white"
           >
             <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-white shadow-[0_2px_8px_rgba(15,23,42,0.06)] lg:h-10 lg:w-10 lg:rounded-[14px]">
               <img
@@ -136,7 +137,7 @@ export default function Navbar() {
               />
             </span>
             <span
-              className={`text-[26px] font-black tracking-[-0.06em] text-black transition-all duration-300 lg:text-[31px]
+              className={`text-[26px] font-black tracking-[-0.06em] text-black transition-all duration-300 dark:text-white lg:text-[31px]
                  ${
                    compactNavbar
                      ? "w-0 overflow-hidden opacity-0 lg:w-0"
@@ -147,12 +148,12 @@ export default function Navbar() {
               AAICY
             </span>
             <sup
-              className={`relative -top-2.5 text-[10px] font-semibold text-black/75 lg:-top-3 lg:text-[12px]
+              className={`relative -top-2.5 text-[10px] font-semibold text-black/75 dark:text-white/75 lg:-top-3 lg:text-[12px]
                ${
                  compactNavbar
                    ? "w-0 overflow-hidden opacity-0 lg:w-0"
                    : "w-auto opacity-100"
-               }D
+               }
               `}
             >
               ®
@@ -166,7 +167,7 @@ export default function Navbar() {
               if (link.hasDropdown) {
                 return (
                   <div
-                    key={link.href}
+                    key={link.label}
                     className="relative"
                     onMouseEnter={openFeatures}
                     onMouseLeave={closeFeatures}
@@ -246,7 +247,7 @@ export default function Navbar() {
 
               return (
                 <Link
-                  key={link.href}
+                  key={link.label}
                   href={link.href}
                   className={`flex h-11 items-center gap-1.5 rounded-2xl px-4 text-[16px] font-medium tracking-[-0.02em] transition-colors duration-200 ${
                     active
@@ -269,11 +270,15 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleThemeToggle}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 dark:text-white dark:hover:bg-white/10"
               aria-label="Toggle theme"
             >
               {mounted ? (
-                <Moon className="h-8 w-8 stroke-[1.7]" />
+                activeTheme === "dark" ? (
+                  <Sun className="h-8 w-8 stroke-[1.7]" />
+                ) : (
+                  <Moon className="h-8 w-8 stroke-[1.7]" />
+                )
               ) : (
                 <span className="h-8 w-8" />
               )}
@@ -298,11 +303,15 @@ export default function Navbar() {
             <button
               type="button"
               onClick={handleThemeToggle}
-              className="flex h-10 w-10 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-black transition-colors hover:bg-black/5 dark:text-white dark:hover:bg-white/10"
               aria-label="Toggle theme"
             >
               {mounted ? (
-                <Moon className="h-7 w-7 stroke-[1.7]" />
+                activeTheme === "dark" ? (
+                  <Sun className="h-7 w-7 stroke-[1.7]" />
+                ) : (
+                  <Moon className="h-7 w-7 stroke-[1.7]" />
+                )
               ) : (
                 <span className="h-7 w-7" />
               )}
@@ -348,7 +357,7 @@ export default function Navbar() {
         <div className="space-y-2 px-4 py-4">
           {PRIMARY_NAV.map((link) => (
             <Link
-              key={link.href}
+              key={link.label}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
               className={`flex items-center gap-2 rounded-[18px] px-4 py-3 text-[16px] font-medium tracking-[-0.02em] transition-colors ${

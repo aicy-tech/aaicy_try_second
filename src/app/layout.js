@@ -109,7 +109,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className="dark scroll-smooth"
+      className="scroll-smooth"
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -139,7 +139,7 @@ export default function RootLayout({ children }) {
         className={`${inter.className} ${interTight.variable} bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 antialiased min-h-screen flex flex-col`}
         suppressHydrationWarning
       >
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
           {process.env.NEXT_PUBLIC_GTM_ID && (
             <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
           )}
