@@ -122,8 +122,9 @@ export default function VideoHero() {
 
   return (
     <section
+      id="intro-video"
       ref={containerRef}
-      className="relative w-full bg-transparent py-12"
+      className="relative w-full bg-transparent py-12 scroll-mt-24"
       aria-label="Video Showcase Section"
     >
       {/* 1. SEO Structured Data Injection */}
@@ -135,7 +136,7 @@ export default function VideoHero() {
       <div className="w-full flex items-center justify-center overflow-hidden px-4 sm:px-8">
         <div
           ref={videoWrapperRef}
-          className="relative w-full max-w-6xl aspect-video max-h-[82vh] overflow-hidden shadow-2xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-zinc-900/50 will-change-transform"
+          className="relative w-full max-w-6xl lg:max-w-7xl xl:max-w-[90vw] aspect-video max-h-[82vh] overflow-hidden shadow-2xl border border-black/10 dark:border-white/10 bg-black/5 dark:bg-zinc-900/50 will-change-transform"
         >
           {/* 2. Optimized Video Element */}
           <video
