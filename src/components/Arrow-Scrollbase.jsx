@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useLayoutEffect, useRef } from "react";
+import { useTheme } from "next-themes";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -18,21 +19,40 @@ const SCROLLER_ITEMS = [
   "Let's get started",
 ];
 
+const SCROLLER_THEME = {
+  light: {
+    muted: "rgba(0, 0, 0, 0.35)",
+    active: "#000000",
+    footer: "#52525b",
+    brand: "#4f46e5",
+  },
+  dark: {
+    muted: "rgba(255, 255, 255, 0.35)",
+    active: "#ffffff",
+    footer: "#a1a1aa",
+    brand: "#818cf8",
+  },
+};
+
+function getScrollerTheme(themeMode) {
+  return themeMode === "dark" ? SCROLLER_THEME.dark : SCROLLER_THEME.light;
+}
+
 export default function BlurTextScroller() {
   const containerRef = useRef(null);
+  const { theme, resolvedTheme } = useTheme();
+  const currentTheme = resolvedTheme || theme || "dark";
+  const colors = getScrollerTheme(currentTheme);
 
-  // Register ScrollTrigger plugin immediately at module level safely
   if (typeof window !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
   }
 
   useLayoutEffect(() => {
-    // Encapsulate all animations inside gsap.context for automatic cleanup
     const ctx = gsap.context(() => {
       const items = gsap.utils.toArray(".scroller-item");
       if (!items.length) return;
 
-      // 1. Mandatory Page Load Animation Pattern
       gsap.from(items, {
         opacity: 0,
         y: 30,
@@ -41,12 +61,10 @@ export default function BlurTextScroller() {
         ease: "power2.out",
       });
 
-      // 2. Setup ScrollReveal and Hover interactions
       items.forEach((item) => {
         const text = item.querySelector(".scroller-text");
         const arrow = item.querySelector(".scroller-arrow");
 
-        // Hover Interaction Pattern
         const onMouseEnter = () => {
           gsap.to(item, {
             scale: 1.05,
@@ -67,89 +85,85 @@ export default function BlurTextScroller() {
         item.addEventListener("mouseenter", onMouseEnter);
         item.addEventListener("mouseleave", onMouseLeave);
 
-        // Symmetric ScrollTrigger Timeline for Focal Blur
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: item,
-            start: "top 80%", // Standard ScrollReveal trigger point
-            end: "bottom 20%", // Ends as item leaves upper viewport
-            scrub: 0.5, // Fluid scroll response
+            start: "top 80%",
+            end: "bottom 20%",
+            scrub: 0.5,
           },
         });
 
-        // STEP A: Animate INTO Center Focus (Black Active Color)
         tl.fromTo(
           text,
           {
             filter: "blur(6px)",
             scale: 0.82,
-            color: "rgba(0, 0, 0, 0.35)",
+            color: colors.muted,
             opacity: 0.35,
           },
           {
             filter: "blur(0px)",
             scale: 1.15,
-            color: "#000000",
+            color: colors.active,
             opacity: 1.0,
             duration: 1,
             ease: "power2.out",
           },
-          0
-        ).fromTo(
-          arrow,
-          {
-            opacity: 0.25,
-            x: -15,
-            scale: 0.8,
-            color: "rgba(0, 0, 0, 0.35)",
-          },
-          {
-            opacity: 1.0,
-            x: 0,
-            scale: 1.15,
-            color: "#000000",
-            duration: 1,
-            ease: "power2.out",
-          },
-          0
+          0,
         )
-
-        // STEP B: Animate OUT OF Center Focus (Dimmed Muted Black)
-        .to(
-          text,
-          {
-            filter: "blur(6px)",
-            scale: 0.82,
-            color: "rgba(0, 0, 0, 0.35)",
-            opacity: 0.35,
-            duration: 1,
-            ease: "power2.out",
-          },
-          1
-        )
-        .to(
-          arrow,
-          {
-            opacity: 0.25,
-            x: -15,
-            scale: 0.8,
-            color: "rgba(0, 0, 0, 0.35)",
-            duration: 1,
-            ease: "power2.out",
-          },
-          1
-        );
+          .fromTo(
+            arrow,
+            {
+              opacity: 0.25,
+              x: -15,
+              scale: 0.8,
+              color: colors.muted,
+            },
+            {
+              opacity: 1.0,
+              x: 0,
+              scale: 1.15,
+              color: colors.active,
+              duration: 1,
+              ease: "power2.out",
+            },
+            0,
+          )
+          .to(
+            text,
+            {
+              filter: "blur(6px)",
+              scale: 0.82,
+              color: colors.muted,
+              opacity: 0.35,
+              duration: 1,
+              ease: "power2.out",
+            },
+            1,
+          )
+          .to(
+            arrow,
+            {
+              opacity: 0.25,
+              x: -15,
+              scale: 0.8,
+              color: colors.muted,
+              duration: 1,
+              ease: "power2.out",
+            },
+            1,
+          );
       });
 
       ScrollTrigger.refresh();
     }, containerRef);
 
-    // Clean up timelines and listeners on unmount
     return () => ctx.revert();
-  }, []);
+  }, [currentTheme, colors.active, colors.muted]);
 
   return (
-    <div className="relative min-h-screen bg-[#ffffff] text-black font-sans overflow-x-hidden select-none">
+    <div className="relative min-h-screen bg-white text-black dark:bg-black dark:text-white font-sans overflow-x-hidden select-none transition-colors duration-300">
       <style jsx global>{`
         .scroller-wrapper {
           display: flex;
@@ -175,7 +189,7 @@ export default function BlurTextScroller() {
           font-size: clamp(2.5rem, 5vw, 5rem);
           font-weight: 400;
           line-height: 1;
-          color: rgba(0, 0, 0, 0.35);
+          color: ${colors.muted};
           opacity: 0.35;
         }
 
@@ -185,7 +199,7 @@ export default function BlurTextScroller() {
           line-height: 1.1;
           letter-spacing: -0.03em;
           text-transform: capitalize;
-          color: rgba(0, 0, 0, 0.35);
+          color: ${colors.muted};
           filter: blur(6px);
           opacity: 0.35;
           transform: scale(0.82);
@@ -202,13 +216,13 @@ export default function BlurTextScroller() {
           font-weight: 600;
           text-transform: uppercase;
           letter-spacing: 0.1em;
-          color: #52525b;
+          color: ${colors.footer};
           pointer-events: none;
           z-index: 100;
         }
 
         .scroller-footer .brand {
-          color: #4f46e5;
+          color: ${colors.brand};
         }
       `}</style>
 
@@ -220,7 +234,6 @@ export default function BlurTextScroller() {
           </div>
         ))}
       </main>
-
     </div>
   );
 }

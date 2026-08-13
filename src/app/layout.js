@@ -1,4 +1,3 @@
-import { Inter, Inter_Tight } from "next/font/google";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "../components/Navbar";
@@ -6,16 +5,8 @@ import Footer from "../components/Footer";
 import { ThemeProvider } from "../components/ThemeProvider";
 import { Toaster } from "../components/Toaster";
 import CustomCursor from "../components/CustomCursor";
+import { inter, interTight, plusJakartaSans } from "../lib/fonts";
 import "./globals.css";
-
-const inter = Inter({ subsets: ["latin"] });
-
-const interTight = Inter_Tight({
-  subsets: ["latin"],
-  variable: "--font-inter-tight",
-});
-
-
 export const metadata = {
   title: {
     template: "%s | AICY – AI & Web Solutions",
@@ -109,7 +100,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className="scroll-smooth"
+      className={`scroll-smooth ${interTight.variable} ${plusJakartaSans.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -119,24 +110,12 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-         {/* 1. Google Fonts Properly Linked */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Plus+Jakarta+Sans:wght@600&display=swap"
-          rel="stylesheet"
-        />
-
         {/* 2. Mandatory GSAP CDNs */}
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
       </head>
       <body
-        className={`${inter.className} ${interTight.variable} bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 antialiased min-h-screen flex flex-col`}
+        className={`${inter.className} bg-white dark:bg-black text-black dark:text-white transition-colors duration-300 antialiased min-h-screen flex flex-col`}
         suppressHydrationWarning
       >
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>

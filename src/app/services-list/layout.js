@@ -1,7 +1,17 @@
 export const metadata = {
-  title: "Our Services | Web & AI Development",
-  description: "Explore AICY's premium services: Production-ready Website Development, stunning Web Designing, advanced AI Automations, and custom AI Agents.",
-  keywords: ["Website Development", "Web Designing", "AI Automations", "AI Agents", "Custom Software", "Enterprise Web Apps"],
+  title: "Products & Services | AI Voice, Web & Automation",
+  description:
+    "Explore AAICY's flagship products: AI Voice Calling Agents, Website Development, Social Media Automation, Gmail agents, and platform integrations for WhatsApp, Notion, Monday.com, and more.",
+  keywords: [
+    "AI Voice Calling Agent",
+    "Website Development",
+    "Social Media Automation",
+    "Gmail AI Agent",
+    "WhatsApp Automation",
+    "Notion Integration",
+    "Monday.com Automation",
+    "AI Agents",
+  ],
 };
 
 export default function ServicesLayout({ children }) {
